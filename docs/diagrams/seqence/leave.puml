@@ -1,0 +1,24 @@
+@startuml
+' 図に表示する要素を定義
+actor UserA as ユーザーA
+participant MagicOnion as サーバー
+actor UserB as ユーザーB
+
+
+' participant ブラウザ
+
+
+' 処理に連番を自動付与
+autonumber
+
+
+
+ユーザーB -> サーバー:切断要求
+サーバー -> ユーザーB:切断処理
+note over ユーザーB:切断
+サーバー -> ユーザーA:切断情報を送信
+ユーザーA -> サーバー:切断要求
+サーバー -> ユーザーA:切断処理
+note over ユーザーA:切断
+
+@enduml
